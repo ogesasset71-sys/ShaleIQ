@@ -32,7 +32,7 @@ export const ServeRenewables = () => {
 
   return (
     <ServePageTemplate
-      subtitle="Who We Serve > Renewables & Utilities"
+      subtitle="Whom We Serve > Renewables"
       title={
         <>
           Building the Infrastructure for{" "}

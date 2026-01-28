@@ -21,7 +21,7 @@ const BentoCard = ({ service, className, index }) => {
         <img
           src={service.image}
           alt={service.title}
-          className="w-full h-full object-cover opacity-40 group-hover:scale-110 group-hover:opacity-20 transition-all duration-700 grayscale group-hover:grayscale-0"
+          className="w-full h-full object-cover opacity-40 group-hover:scale-110 group-hover:opacity-20 transition-all duration-700  group-hover:grayscale-0"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
       </div>
@@ -100,9 +100,9 @@ export const WhatWeDoSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6">
-            Our{" "}
+              What{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-scaleiq-gold to-yellow-200">
-              Expertise
+              We Do
             </span>
           </h2>
           <div className="h-1 w-24 bg-scaleiq-gold/50 mx-auto rounded-full" />

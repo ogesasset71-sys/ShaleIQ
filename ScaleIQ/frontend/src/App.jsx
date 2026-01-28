@@ -1,6 +1,8 @@
 import * as React from "react";
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+//import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
 // New Components
 import { NewHeader } from "./components/NewHeader";
@@ -41,7 +43,7 @@ import { OgesOne } from "./components/OgesOne";
 // News & Insights
 import { NewsPage } from "./components/NewsPage";
 import { CaseStudiesPage } from "./components/CaseStudiesPage";
-
+import { NewCaseStudy } from "./components/NewCaseStudy";
 // Other Pages
 import { ContactPage } from "./components/ContactPage";
 import { JoinUsPage } from "./components/JoinUsPage";
@@ -50,6 +52,17 @@ import { JoinUsPage } from "./components/JoinUsPage";
 import { AdminDashboard } from "./components/AdminDashboard";
 
 import Newhowwework from "./components/ui/howwework/Newhowwework";
+import { LeadershipQuoteSection } from "./components/LeadershipQuoteSection";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  
+  return null;
+};
 
 const Home = () => {
   React.useEffect(() => {
@@ -71,11 +84,12 @@ const Home = () => {
     <div className="min-h-screen bg-gradient-to-b from-black via-black to-[#95691F]">
       <NewHeader />
       <NewHeroSection />
-      <StatsStrip />
+      {/* <StatsStrip /> */}
       <EnergyTechSection />
       <WhatWeDoSection />
       <DecisionPhilosophySection />
       <MergedCredibilitySection />
+      <LeadershipQuoteSection />
       <CTASection />
       <NewFooter />
       <GoToTop />
@@ -105,6 +119,7 @@ const PlaceholderPage = ({ title, subtitle }) => (
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="App">
         <Routes>
           {/* Home */}
@@ -205,6 +220,7 @@ function App() {
             }
           />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/:slug" element={<NewCaseStudy />} />
           <Route
             path="/events"
             element={

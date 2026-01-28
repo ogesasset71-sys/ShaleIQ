@@ -238,7 +238,12 @@ export const OgesOne = () => {
         <section className="max-w-7xl mx-auto px-6 lg:px-8 mb-32 relative overflow-hidden">
           <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-scaleiq-gold/10 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]" />
-
+            <div className="flex justify-start mb-12">
+      <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#D9BD6A]/30 rounded-full bg-black/40 backdrop-blur-md text-[#D9BD6A] text-sm font-medium">
+        <span className="w-2 h-2 rounded-full bg-[#D9BD6A] animate-pulse" />
+        Product &gt; OgesOne
+      </div>
+    </div>
           <div className="relative z-10 text-center">
             <motion.div
               {...fadeIn}
@@ -254,7 +259,7 @@ export const OgesOne = () => {
               transition={{ delay: 0.1 }}
               className="text-6xl lg:text-8xl font-bold mb-8 tracking-tight"
             >
-              The{" "}
+      
               <span className="text-scaleiq-gold italic">OgesOne</span>
             </motion.h1>
 
@@ -493,7 +498,7 @@ export const OgesOne = () => {
           </motion.div>
         </section>
       </motion.div>
-
+      <CTASection/>
       <NewFooter />
       <GoToTop />
     </div>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export const NewHeader = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [activeSubMenu, setActiveSubMenu] = useState(null); // Track desktop sub-items
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState({});
   const navigate = useNavigate();
@@ -16,29 +17,41 @@ export const NewHeader = () => {
         { name: "Overview", path: "/about/overview" },
         { name: "The ScaleIQ Model", path: "/about/model" },
         { name: "Leadership", path: "/about/leadership" },
-        { name: "Investors", path: "/about/investors" },
-        { name: "Partners & Growth", path: "/about/partners" },
-      ],
-    },
-    { name: "How We Work", path: "/how-we-work" },
-    {
-      name: "What We Do",
-      items: [
-        { name: "Digital Engineering", path: "/digital/app-dev" },
-        { name: "Products", path: "/products/ogesone" },
-        { name: "GCC Solutions", path: "/gcc-solutions" },
+        //{ name: "Investors", path: "/about/investors" },
+        //{ name: "Partners & Growth", path: "/about/partners" },
       ],
     },
     {
-      name: "Who We Serve",
+      name: "Whom We Serve",
       items: [
         { name: "Oil & Gas Companies", path: "/serve/oil-gas" },
-        { name: "Energy Companies", path: "/serve/energy" },
-        { name: "Renewables & Utilities", path: "/serve/renewables" },
-        { name: "Energy ISVs", path: "/serve/isvs" },
+        { name: "GCC in India", path: "/gcc-solutions"},
+        { name: "Renewables", path: "/serve/renewables" },
+        { name: "Utilities", path: "/serve/isvs" },
         { name: "Oil Service Companies", path: "/serve/oil-service" },
       ],
     },
+    {
+      name: "Services",
+      items: [
+        { 
+          name: "Enterprise Engineering",path: "/digital/app-dev" ,
+          
+        },
+        { name: "Product Engineering", path: "/product-eng" },
+        { name: "Professional Services", path: "/prof-services" },
+        { name: "Technical Consulting", path: "/digital/app-dev" },
+      ],
+    },
+    {
+      name: "Products",
+      items: [
+        { name: "OgesOne", path: "/products/ogesone" },
+       // { name: "Product 2", path: "/products/p2" },
+       // { name: "Product 3", path: "/products/p3" },
+      ],
+    },
+    
     { name: "News & Insights", path: "/news" },
     { name: "Join Us", path: "/join" },
     { name: "Contact", path: "/contact" },
@@ -60,20 +73,13 @@ export const NewHeader = () => {
   };
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10"
-      data-testid="main-header"
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center space-x-3 z-50"
-            data-testid="logo-link"
-          >
-            <div className="text-2xl font-bold text-scaleiq-gold">
-              Scale<span className="text-scaleiq-gold">IQ</span>
+          <Link to="/" className="flex items-center space-x-3 z-50">
+            <div className="text-2xl font-bold text-[#C5A059]">
+              Scale<span className="text-[#C5A059]">IQ</span>
             </div>
           </Link>
 
@@ -84,32 +90,64 @@ export const NewHeader = () => {
                 key={item.name}
                 className="relative"
                 onMouseEnter={() => item.items && setOpenDropdown(item.name)}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseLeave={() => {
+                  setOpenDropdown(null);
+                  setActiveSubMenu(null);
+                }}
               >
                 {item.items ? (
                   <>
-                    <button className="px-4 py-2 text-sm font-medium text-white hover:text-scaleiq-gold transition-colors flex items-center gap-1">
+                    <button className="px-4 py-2 text-sm font-medium text-white hover:text-[#C5A059] transition-colors flex items-center gap-1">
                       {item.name}
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`} />
                     </button>
-                    {openDropdown === item.name && (
-                      <div className="absolute top-full left-0 mt-0 w-64 bg-black/95 backdrop-blur-md shadow-lg border border-white/10 rounded-md py-2">
-                        {item.items.map((subItem) => (
-                          <button
-                            key={subItem.name}
-                            onClick={() => handleNavClick(subItem)}
-                            className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 hover:text-scaleiq-gold transition-colors"
-                          >
-                            {subItem.name}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+
+                    {/* DESKTOP DROPDOWN */}
+                    <AnimatePresence>
+                      {openDropdown === item.name && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="absolute top-full left-0 w-64 bg-[#111] border border-white/10 rounded-md py-2 shadow-xl"
+                        >
+                          {item.items.map((subItem) => (
+                            <div 
+                              key={subItem.name}
+                              className="relative"
+                              onMouseEnter={() => subItem.subItems && setActiveSubMenu(subItem.name)}
+                            >
+                              <button
+                                onClick={() => !subItem.subItems && handleNavClick(subItem)}
+                                className="flex items-center justify-between w-full px-4 py-2.5 text-sm text-white hover:bg-white/10 hover:text-[#C5A059] transition-colors"
+                              >
+                                {subItem.name}
+                                {subItem.subItems && <ChevronRight className="w-4 h-4" />}
+                              </button>
+
+                              {/* SECONDARY FLYOUT (Digital Engineering Sub-items) */}
+                              {subItem.subItems && activeSubMenu === subItem.name && (
+                                <div className="absolute left-full top-0 ml-[1px] w-72 bg-[#161616] border border-white/10 rounded-md py-2 shadow-2xl">
+                                  {subItem.subItems.map((deepItem) => (
+                                    <button
+                                      key={deepItem.name}
+                                      onClick={() => handleNavClick(deepItem)}
+                                      className="block w-full text-left px-5 py-2 text-[13px] text-white-400 hover:text-white hover:bg-white/5 transition-colors"
+                                    >
+                                      {deepItem.name}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </>
                 ) : (
                   <button
                     onClick={() => handleNavClick(item)}
-                    className="px-4 py-2 text-sm font-medium text-white hover:text-scaleiq-gold transition-colors"
+                    className="px-4 py-2 text-sm font-medium text-white hover:text-[#C5A059] transition-colors"
                   >
                     {item.name}
                   </button>
@@ -120,90 +158,101 @@ export const NewHeader = () => {
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden z-[110]">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-white p-2"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-8 h-8" />
-              ) : (
-                <Menu className="w-8 h-8" />
-              )}
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-white p-2">
+              {mobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
             </button>
           </div>
         </div>
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 bg-black z-[100] flex flex-col pt-24 px-8 overflow-y-auto min-h-screen"
-            style={{ top: 0, left: 0, right: 0, bottom: 0 }}
-          >
-            <div className="flex flex-col space-y-6 pb-20">
-              {navigation.map((item) => (
-                <div key={item.name} className="border-b border-white/5 pb-4">
-                  {item.items ? (
-                    <div>
-                      <button
-                        onClick={() => toggleMobileGroup(item.name)}
-                        className="flex items-center justify-between w-full text-2xl font-bold text-white py-2 group"
+      {/* Mobile Menu Overlay */}
+<AnimatePresence>
+  {mobileMenuOpen && (
+    <motion.div
+      initial={{ opacity: 0, x: "100%" }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: "100%" }}
+      transition={{ type: "spring", damping: 25, stiffness: 200 }}
+      className="fixed inset-0 bg-black z-[100] flex flex-col"
+    >
+      {/* Scrollable Container */}
+      <div className="flex-1 overflow-y-auto pt-24 px-8 pb-10">
+        <div className="flex flex-col space-y-2">
+          {navigation.map((item) => (
+            <div key={item.name} className="border-b border-white/10 py-2">
+              {item.items ? (
+                <div>
+                  <button
+                    onClick={() => toggleMobileGroup(item.name)}
+                    className="flex items-center justify-between w-full text-xl font-semibold text-white py-4"
+                  >
+                    <span className={mobileExpanded[item.name] ? "text-[#C5A059]" : ""}>
+                      {item.name}
+                    </span>
+                    <ChevronDown 
+                      className={`w-5 h-5 transition-transform duration-300 ${
+                        mobileExpanded[item.name] ? "rotate-180 text-[#C5A059]" : "text-white/50"
+                      }`} 
+                    />
+                  </button>
+                  
+                  <AnimatePresence>
+                    {mobileExpanded[item.name] && (
+                      <motion.div 
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden pl-4 flex flex-col space-y-1 mb-4 border-l-2 border-[#C5A059]/30"
                       >
-                        <span
-                          className={
-                            mobileExpanded[item.name]
-                              ? "text-scaleiq-gold"
-                              : "text-white group-hover:text-scaleiq-gold transition-colors"
-                          }
-                        >
-                          {item.name}
-                        </span>
-                        <ChevronDown
-                          className={`w-6 h-6 text-scaleiq-gold transition-transform duration-300 ${
-                            mobileExpanded[item.name] ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                      <AnimatePresence>
-                        {mobileExpanded[item.name] && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="pl-4 overflow-hidden mt-4 flex flex-col space-y-4 border-l border-scaleiq-gold/30"
-                          >
-                            {item.items.map((subItem) => (
+                        {item.items.map((subItem) => (
+                          <div key={subItem.name}>
+                            {subItem.subItems ? (
+                              <div className="py-2">
+                                <div className="text-[#C5A059] text-[11px] font-bold uppercase tracking-[0.2em] mb-3 mt-2">
+                                  {subItem.name}
+                                </div>
+                                <div className="pl-3 flex flex-col space-y-3">
+                                  {subItem.subItems.map((deepItem) => (
+                                    <button
+                                      key={deepItem.name}
+                                      onClick={() => handleNavClick(deepItem)}
+                                      className="text-left text-gray-300 hover:text-white py-1 text-sm transition-colors"
+                                    >
+                                      {deepItem.name}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            ) : (
                               <button
-                                key={subItem.name}
                                 onClick={() => handleNavClick(subItem)}
-                                className="text-left text-lg text-gray-400 hover:text-white transition-colors py-1"
+                                className="text-left text-gray-300 hover:text-[#C5A059] py-3 text-base transition-colors block w-full"
                               >
                                 {subItem.name}
                               </button>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => handleNavClick(item)}
-                      className="block w-full text-left text-2xl font-bold text-white py-2 hover:text-scaleiq-gold transition-colors"
-                    >
-                      {item.name}
-                    </button>
-                  )}
+                            )}
+                          </div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              ))}
+              ) : (
+                <button
+                  onClick={() => handleNavClick(item)}
+                  className="block w-full text-left text-xl font-semibold text-white py-4 hover:text-[#C5A059] transition-colors"
+                >
+                  {item.name}
+                </button>
+              )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
     </header>
   );
 };

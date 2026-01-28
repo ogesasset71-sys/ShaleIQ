@@ -12,6 +12,7 @@ export const ServePageTemplate = ({
   description,
   highlights = [],
   helpPoints = [],
+  ServiceTabsComponent,
   caseStudy,
 }) => {
   return (
@@ -27,7 +28,7 @@ export const ServePageTemplate = ({
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 border border-scaleiq-gold/30 rounded-full bg-black/40 backdrop-blur-md text-scaleiq-gold text-sm font-medium mb-8">
-              <span className="w-2 h-2 rounded-full bg-scaleiq-gold animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-scaleiq-gold animate-pulse text-scaleiq-gold" />
               {subtitle}
             </div>
 
@@ -100,36 +101,115 @@ export const ServePageTemplate = ({
           </div>
         </section>
 
-        {/* Featured Case Study */}
+        {ServiceTabsComponent && <ServiceTabsComponent />}
+
+        {/* 1. Featured Case Study: Image Left / Text Right */}
         {caseStudy && (
-          <section className="max-w-7xl mx-auto px-6 lg:px-12 mb-24">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative rounded-3xl overflow-hidden border border-scaleiq-gold/30 p-10 lg:p-16 bg-gradient-to-br from-scaleiq-gold/10 to-transparent"
-            >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-scaleiq-gold/10 blur-[100px] -z-10" />
-              <div className="relative z-10 flex flex-col lg:flex-row gap-12 items-center">
-                <div className="flex-1">
-                  <div className="text-scaleiq-gold text-sm font-bold uppercase tracking-widest mb-4">
-                    Featured Case Study
+  <section className="max-w-7xl mx-auto px-6 lg:px-12 py-32">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="flex flex-col lg:flex-row border border-white/10 bg-[#0A0A0A]"
+    >
+      {/* Box 1: Image Left */}
+      <div className="lg:w-1/2 min-h-[500px] relative overflow-hidden group">
+        <img
+          src={caseStudy.image}
+          alt={caseStudy.title}
+          className="absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700" />
+      </div>
+
+      {/* Box 2: Text Right */}
+      <div className="lg:w-1/2 p-12 lg:p-20 flex flex-col justify-center border-l border-white/10">
+        <div className="max-w-lg">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-8 h-px bg-[#D9BD6A]" />
+            <p className="text-[#D9BD6A] text-xs font-bold tracking-[0.4em] uppercase">
+              Featured Case Study
+            </p>
+          </div>
+          <h3 className="text-4xl lg:text-5xl font-bold mb-8 leading-tight text-scaleiq-gold uppercase tracking-tighter italic">
+            {caseStudy.title}
+          </h3>
+          
+          {/* FIXED SECTION: Removed hardcoded double quotes and added button support */}
+          <div className="text-xl text-gray-400 leading-relaxed italic">
+            {typeof caseStudy.text === 'string' ? (
+              <p>"{caseStudy.text}"</p>
+            ) : (
+              caseStudy.text
+            )}
+          </div>
+
+          
+          {caseStudy.button && (
+            <div className="mt-4">
+              {caseStudy.button}
+            </div>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  </section>
+        )}
+
+        {/* 2. How We Approach Energy ADM: Text Left / Image Right */}
+        <section className="max-w-7xl mx-auto px-6 lg:px-12 py-32 border-t border-white/5">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col lg:flex-row border border-white/10 bg-[#0A0A0A]"
+          >
+            {/* Box 1: Text Left */}
+            <div className="lg:w-1/2 p-12 lg:p-20 flex flex-col justify-center order-2 lg:order-1">
+              <div className="max-w-lg">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-8 h-px bg-[#D9BD6A]" />
+                  
+                </div>
+
+                <h2 className="text-4xl lg:text-5xl font-bold mb-12 font-outfit uppercase tracking-tight">
+                  How We Approach <span className="text-[#D9BD6A]">Energy ADM</span>
+                </h2>
+
+                <div className="space-y-10">
+                  <div className="group border-l-2 border-white/5 pl-6 hover:border-[#D9BD6A] transition-colors">
+                    <h4 className="text-[#D9BD6A] font-bold text-lg mb-2 uppercase tracking-wider">Domain-Aware Design</h4>
+                    <p className="text-gray-400 leading-relaxed">We design and enhance applications with a deep understanding of the workflows they support—ensuring functionality reflects real operational needs.</p>
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-bold mb-6">
-                    {caseStudy.title}
-                  </h3>
-                  <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-                    {caseStudy.text}
-                  </p>
-                  <button className="flex items-center gap-2 px-8 py-4 bg-scaleiq-gold text-black font-bold rounded-xl hover:bg-white transition-all group">
-                    View Full Solution
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
+
+                  <div className="group border-l-2 border-white/5 pl-6 hover:border-[#D9BD6A] transition-colors">
+                    <h4 className="text-[#D9BD6A] font-bold text-lg mb-2 uppercase tracking-wider">Lifecycle Ownership</h4>
+                    <p className="text-gray-400 leading-relaxed">From development to optimization, we retain accountability across the application lifecycle, reducing fragmentation between build and run teams.</p>
+                  </div>
+
+                  <div className="group border-l-2 border-white/5 pl-6 hover:border-[#D9BD6A] transition-colors">
+                    <h4 className="text-[#D9BD6A] font-bold text-lg mb-2 uppercase tracking-wider">Integration-First</h4>
+                    <p className="text-gray-400 leading-relaxed">Applications are designed to coexist with existing systems and data platforms, minimizing disruption while improving interoperability.</p>
+                  </div>
+
+                  <div className="group border-l-2 border-white/5 pl-6 hover:border-[#D9BD6A] transition-colors">
+                    <h4 className="text-[#D9BD6A] font-bold text-lg mb-2 uppercase tracking-wider">Operational Stability</h4>
+                    <p className="text-gray-400 leading-relaxed">We manage applications in live environments, enabling upgrades and fixes without impacting critical operations.</p>
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          </section>
-        )}
+            </div>
+
+            {/* Box 2: Image Right */}
+            <div className="lg:w-1/2 min-h-[600px] relative overflow-hidden border-l border-white/10 order-1 lg:order-2">
+              <img
+                src="/images/AEA.png"
+                alt="Energy ADM Approach"
+                className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 transition-all duration-700 hover:grayscale-0 hover:brightness-100"
+              />
+            </div>
+          </motion.div>
+        </section>
       </div>
 
       <CTASection />

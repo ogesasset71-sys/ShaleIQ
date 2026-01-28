@@ -14,7 +14,7 @@ export const NumericImpactSection = () => {
     },
     { 
       number: '20+', 
-      label: 'Customers in the Fortune 500 energy companies',
+      label: 'Customers in Energy and Associated Companies',
       color: 'gold'
     },
     { 

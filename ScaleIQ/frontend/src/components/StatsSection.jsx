@@ -2,10 +2,10 @@ import React from 'react';
 
 export const StatsSection = () => {
   const stats = [
-    { number: '700+', label: 'Global Energy Experts' },
+    { number: '715+', label: 'Global Energy Experts' },
     { number: '250+', label: 'Years of cumulative energy tech and leadership experience' },
-    { number: '20+', label: 'Customers in the Fortune 500 energy companies' },
-    { number: '50+', label: 'Projects delivered in the energy space' },
+    { number: '171+', label: 'Customers in Energy and Associated Companies' },
+    { number: '378+', label: 'Projects delivered in the energy space' },
   ];
 
   return (

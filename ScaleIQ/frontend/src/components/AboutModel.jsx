@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NewHeader } from './NewHeader';
 import { NewFooter } from './NewFooter';
 import { GoToTop } from './GoToTop';
+import { CTASection } from './CTASection';
 
 export const AboutModel = () => {
   const [activeNode, setActiveNode] = useState(null);
@@ -94,10 +95,16 @@ export const AboutModel = () => {
       `}</style>
       
       <div className="pt-32 pb-20">
+        
+
         {/* Breadcrumb */}
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 mb-12">
-          <div className="text-sm text-scaleiq-gold">About &gt; The ScaleIQ Model</div>
-        </div>
+          <div className="max-w-5xl mx-auto px-6 lg:px-8 mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#D9BD6A]/30 rounded-full bg-black/40 backdrop-blur-md text-[#D9BD6A] text-sm font-medium">
+              
+              <span className="w-2 h-2 rounded-full bg-[#D9BD6A] animate-pulse" />
+              About &gt; The ScaleIQ Model
+            </div>
+          </div>
 
         {/* Hero Section */}
         <section className="max-w-5xl mx-auto px-6 lg:px-8 mb-20">
@@ -163,7 +170,7 @@ export const AboutModel = () => {
                           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-50">
             <div className="text-center">
               {/* Image */}
-              <div className="mx-auto w-24 h-24 rounded-full overflow-hidden border-4 border-scaleiq-gold shadow-[0_0_15px_rgba(220,191,98,0.6)]">
+              <div className="mx-auto w-32 h-32 rounded-full overflow-hidden border-4 border-scaleiq-gold shadow-[0_0_15px_rgba(220,191,98,0.6)]">
                 <img
                   src="/images/oilgas/hero.png"
                   alt="ScaleIQ"
@@ -171,7 +178,7 @@ export const AboutModel = () => {
                 />
               </div>
 
-              <div className="text-gray-400 text-sm mt-2">Model</div>
+             {/* <div className="text-gray-400 text-sm mt-2">Model</div> */}
             </div>
 
 
@@ -204,13 +211,13 @@ export const AboutModel = () => {
                     <div className="relative flex flex-col items-center">
                       {/* Node Circle - GOLD active, NO blue */}
                       <div 
-                        className={`w-20 h-20 rounded-full flex items-center justify-center mb-3 transition-all ${
+                        className={`w-20 h-20  rounded-full flex items-center justify-center mb-3 transition-all ${
                           activeNode === node.id 
                             ? 'bg-scaleiq-gold shadow-lg shadow-scaleiq-gold/60' 
-                            : 'bg-gray-900 border-2 border-scaleiq-gold/50'
+                            : 'bg-black-900 border-2 border-scaleiq-gold/50'
                         }`}
                       >
-                        <div className={`text-2xl font-bold ${
+                        <div className={`text-3xl font-bold ${
                           activeNode === node.id ? 'text-scaleiq-black' : 'text-scaleiq-gold'
                         }`}>
                           {node.id === 'expertise' && '1'}
@@ -224,7 +231,7 @@ export const AboutModel = () => {
                       {/* Label */}
                       <div 
                         className={`text-center max-w-[160px] text-sm font-medium ${
-                          activeNode === node.id ? 'text-scaleiq-gold' : 'text-gray-400'
+                          activeNode === node.id ? 'text-scaleiq-gold' : 'text-white-400'
                         }`}
                       >
                         {node.label}
@@ -247,7 +254,7 @@ export const AboutModel = () => {
             }`}
           >
             <h2 className="text-3xl font-bold text-scaleiq-gold mb-6">Expertise Driven</h2>
-            <p className="text-lg text-gray-300 leading-relaxed mb-6">
+            <p className="text-lg text-white-300 leading-relaxed mb-6">
               ScaleIQ engages deeply with oil and gas domain realities before proposing solutions. We work consultatively with engineering, operations, and business teams to understand constraints, decision logic, and risk-ensuring digital and AI initiatives are shaped true operational and human realities, not by abstract best practices.
             </p>
           </div>
@@ -305,7 +312,7 @@ export const AboutModel = () => {
           </div>
         </section>
       </div>
-
+      <CTASection />
       <NewFooter />
       <GoToTop />
     </div>

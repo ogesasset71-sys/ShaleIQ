@@ -93,7 +93,7 @@ export const AboutUs = () => {
       experience: "20 years"
     },
     {
-      name: "Priya Sharma", 
+      name: "Logan Mitchell", 
       role: "Former Lead Architect, Microsoft",
       expertise: "Cloud Platforms & Enterprise Software",
       experience: "18 years"

@@ -9,25 +9,30 @@ export const NewFooter = () => {
         { name: "Overview", path: "/about/overview" },
         { name: "The ScaleIQ Model", path: "/about/model" },
         { name: "Leadership", path: "/about/leadership" },
-        { name: "Investors", path: "/about/investors" },
-        { name: "Partners & Growth", path: "/about/partners" },
+       // { name: "Investors", path: "/about/investors" },
+       // { name: "Partners & Growth", path: "/about/partners" },
       ],
     },
     {
-      title: "What We Do",
+      title: "Services",
       links: [
-        { name: "Digital Engineering", path: "/digital/app-dev" },
-        { name: "Products", path: "/products/ogesone" },
-        { name: "GCC Solutions", path: "/gcc-solutions" },
+        { 
+          name: "Enterprise Engineering",path: "/digital/app-dev" ,
+          
+        },
+        { name: "Product Engineering", path: "/product-eng" },
+        { name: "Professional Services", path: "/prof-services" },
+        { name: "Technical Consulting", path: "/digital/app-dev" },
       ],
     },
     {
-      title: "Who We Serve",
+      title: "Whom We Serve",
       links: [
-        { name: "Oil & Gas", path: "/serve/oil-gas" },
-        { name: "Energy", path: "/serve/energy" },
+        { name: "Oil & Gas Companies", path: "/serve/oil-gas" },
+        { name: "GCC in India", path: "/gcc-solutions"},
         { name: "Renewables", path: "/serve/renewables" },
-        { name: "Energy ISVs", path: "/serve/isvs" },
+        { name: "Utilities", path: "/serve/isvs" },
+        { name: "Oil Service Companies", path: "/serve/oil-service" },
       ],
     },
     {
@@ -50,7 +55,7 @@ export const NewFooter = () => {
           {/* Brand Section */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-6">
-              <div className="text-3xl font-bold">
+              <div className="text-3xl text-scaleiq-gold font-bold">
                 Scale<span className="text-scaleiq-gold">IQ</span>
               </div>
             </Link>

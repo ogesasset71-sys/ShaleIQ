@@ -1,55 +1,79 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NewHeader } from './NewHeader';
 import { NewFooter } from './NewFooter';
 import { CTASection } from './CTASection';
 import { GoToTop } from './GoToTop';
 
 export const CaseStudiesPage = () => {
+  const navigate = useNavigate();
+
   const caseStudies = [
     {
       title: 'Greenfield Energy GCC Setup',
-      description: 'A global energy company planned a GCC in India to support digital engineering programs. Without a clearly defined operating model there was a risk of slow ramp-up and limited ability to take on high-value work from the outset.'
+      description: 'A global energy company planned a GCC in India to support digital engineering programs.',
+      slug: 'greenfield-energy-gcc',
     },
     {
       title: 'Application Modernization for Live Operations',
-      description: 'Production and planning had evolved into tightly coupled legacy systems. Adoption was slow, changes carried operational risk, and the lack of structured lifecycle management constrained scalability and reliability across applications.'
+      description: 'Production and planning systems evolved into tightly coupled legacy systems.',
+      slug: 'application-modernization-for-live-operations',
     },
     {
       title: 'Data Integration Across Asset Operations',
-      description: 'Operational and engineering data was spread across historians, enterprise systems, and bespoke applications. Limited integration and inconsistent data quality made cross-asset visibility difficult and slowed analytics and AI adoption.'
+      description: 'Integrating operational and engineering data from historians and enterprise systems.',
+      slug: 'data-integration-across-asset-operations',
     },
     {
       title: 'Staffing for High-Value Digital Programs',
-      description: 'Rapid team expansion led to uneven delivery quality and high dependency on onshore teams. Limited access to domain-aligned technologists constrained ownership of complex digital and engineering work.'
+      description: 'Scaling digital teams with domain-aligned technologists.',
+      slug: 'staffing-for-high-value-digital-programs'
     },
     {
       title: 'Domain-Driven AI in Operations',
-      description: 'AI initiatives struggled to move beyond pilots due to limited domain context and poor integration with operational workflows. Models operated in isolation, reducing trust and limiting their impact on day-to-day decision-making.'
+      description: 'Moving beyond AI pilots by integrating domain context and physics-informed models.',
+      slug: 'domain-driven-ai-in-operations'
     }
   ];
 
+  const handleNavigation = (slug) => {
+    // Force the scroll to top before navigating
+    window.scrollTo(0, 0);
+    navigate(`/case-studies/${slug}`);
+  };
+
   return (
-    <div className="min-h-screen bg-scaleiq-white">
+    <div className="min-h-screen bg-white">
       <NewHeader />
       
       <div className="pt-32 pb-20">
         <section className="max-w-5xl mx-auto px-6 lg:px-8 mb-20">
-          <div className="text-sm text-gray-500 mb-4">News & Insights &gt; Case Studies</div>
-          <h1 className="text-5xl font-bold text-scaleiq-black mb-8">
-            Case Studies
-          </h1>
-          <p className="text-xl text-gray-700">
-            Real-world examples of how ScaleIQ delivers digital transformation in complex energy environments.
-          </p>
+          <h1 className="text-5xl font-bold text-black mb-8">Case Studies</h1>
         </section>
 
         <section className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
             {caseStudies.map((study, index) => (
-              <div key={index} className="p-8 border border-gray-200 rounded-lg hover:border-scaleiq-gold transition-all cursor-pointer group">
-                <h3 className="text-2xl font-bold text-scaleiq-black mb-4 group-hover:text-scaleiq-gold transition-colors">{study.title}</h3>
-                <p className="text-gray-700 mb-4">{study.description}</p>
-                <button className="text-scaleiq-black group-hover:text-scaleiq-gold font-medium transition-colors">Read</button>
+              <div 
+                key={index} 
+                className="p-8 border border-gray-200 rounded-lg transition-all flex flex-col justify-between bg-white shadow-sm hover:shadow-md h-full"
+              >
+                <div>
+                  <h3 className="text-2xl font-bold text-black mb-4 uppercase tracking-tight">
+                    {study.title}
+                  </h3>
+                  <p className="text-gray-700 mb-8 leading-relaxed">
+                    {study.description}
+                  </p>
+                </div>
+                
+                {/* THE READ BUTTON */}
+                <button 
+                  onClick={() => handleNavigation(study.slug)}
+                  className="w-fit text-black border-b-2 border-black pb-1 hover:text-[#95691F] hover:border-[#95691F] font-bold transition-all uppercase text-sm tracking-widest cursor-pointer"
+                >
+                  Read Full Case Study
+                </button>
               </div>
             ))}
           </div>

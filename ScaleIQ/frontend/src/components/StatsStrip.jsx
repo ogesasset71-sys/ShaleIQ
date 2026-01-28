@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 const stats = [
   {
     id: 1,
-    value: '700+',
+    value: '715+',
     label: 'Global Energy Experts',
     icon: Users,
   },
@@ -18,15 +18,15 @@ const stats = [
   },
   {
     id: 3,
-    value: '50+',
-    label: 'Projects Delivered',
-    subLabel: 'in the Energy Space',
+    value: '171+',
+    label: 'Customers in Energy and Associated Companies',
+    subLabel: '',
     icon: Rocket,
   },
   {
     id: 4,
-    value: '20+',
-    label: 'Fortune 500 Customers',
+    value: '378+',
+    label: 'Projects Delivered',
     subLabel: 'Energy Companies',
     icon: Building2,
   },

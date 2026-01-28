@@ -32,7 +32,7 @@ export const ServeISVs = () => {
 
   return (
     <ServePageTemplate
-      subtitle="Who We Serve > Energy ISVs"
+      subtitle="Whom We Serve > Utilities"
       title={
         <>
           Accelerating Growth for{" "}

@@ -32,7 +32,7 @@ export const ServeOilService = () => {
 
   return (
     <ServePageTemplate
-      subtitle="Who We Serve > Oil Service Companies"
+      subtitle="Whom We Serve > Oil Service Companies"
       title={
         <>
           Modernizing <span className="text-scaleiq-gold">Oil Service</span>{" "}

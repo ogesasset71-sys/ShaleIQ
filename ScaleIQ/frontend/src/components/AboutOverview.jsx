@@ -3,6 +3,7 @@ import { NewHeader } from './NewHeader';
 import { NewFooter } from './NewFooter';
 import { GoToTop } from './GoToTop';
 import { useNavigate } from 'react-router-dom';
+import { CTASection } from './CTASection';
 
 export const AboutOverview = () => {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export const AboutOverview = () => {
         }
         
         .card-premium {
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);background-color: #0A0A0A;
         }
         
         .card-premium:hover {
@@ -89,17 +90,23 @@ export const AboutOverview = () => {
         .stagger-4 { transition-delay: 0.4s; }
       `}</style>
       
-      <div className="pt-32 pb-20">
-        {/* Breadcrumb */}
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 mb-12">
-          <div className="text-sm text-scaleiq-gold">About &gt; Overview</div>
-        </div>
+      <div className="pt-32 pb-20 px-6 lg:px-12">
+        
+        
 {/* Hero Section - BLACK with GOLD */}
 {/* Hero Section - BLACK with GOLD */}
 <section
   ref={(el) => (sectionsRef.current[0] = el)}
   className="section-animate max-w-6xl mx-auto px-6 lg:px-8 mb-24 relative"
 >
+  {/* Breadcrumb */}
+          <div className="max-w-6xl mx-auto px-6 lg:px-8 mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#D9BD6A]/30 rounded-full bg-black/40 backdrop-blur-md text-[#D9BD6A] text-sm font-medium">
+              
+              <span className="w-2 h-2 rounded-full bg-[#D9BD6A] animate-pulse" />
+              About &gt; Overview
+            </div>
+          </div>
   <div className="card-premium bg-scaleiq-black border-2 border-scaleiq-gold/20 rounded-2xl p-12 shadow-2xl">
 
     <div className="grid lg:grid-cols-2 gap-12 items-start relative">
@@ -161,7 +168,7 @@ export const AboutOverview = () => {
           className="section-animate max-w-6xl mx-auto px-6 lg:px-8 mb-20"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="card-premium stagger-1 bg-gradient-to-br from-scaleiq-black via-gray-900 to-scaleiq-black border-2 border-scaleiq-gold/30 rounded-xl p-10 shadow-xl">
+            <div className="card-premium stagger-1 bg-gradient-to-br from-scaleiq-black via-black to-black border-2 border-scaleiq-gold/30 rounded-xl p-10 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-14 h-14 bg-scaleiq-gold/10 border-2 border-scaleiq-gold rounded-full flex items-center justify-center">
                   <svg className="w-7 h-7 text-scaleiq-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -176,8 +183,8 @@ export const AboutOverview = () => {
                 To become the trusted digital engineering partner to the world's leading energy companies in their transformation journey.
               </p>
             </div>
-            
-            <div className="card-premium stagger-2 bg-gradient-to-br from-scaleiq-black via-gray-900 to-scaleiq-black border-2 border-scaleiq-gold/30 rounded-xl p-10 shadow-xl">
+
+            <div className="card-premium stagger-2 bg-gradient-to-br from-scaleiq-black via-black to-scaleiq-black border-2 border-scaleiq-gold/30 rounded-xl p-10 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-14 h-14 bg-scaleiq-gold/10 border-2 border-scaleiq-gold rounded-full flex items-center justify-center">
                   <svg className="w-7 h-7 text-scaleiq-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -223,7 +230,7 @@ export const AboutOverview = () => {
   ref={(el) => (sectionsRef.current[3] = el)}
   className="section-animate max-w-6xl mx-auto px-6 lg:px-8 mb-20"
 >
-  <div className="card-premium bg-gradient-to-br from-scaleiq-black to-gray-900 border-2 border-scaleiq-gold/20 rounded-2xl p-12 shadow-2xl">
+  <div className="card-premium bg-gradient-to-br from-scaleiq-black to-black-900 border-2 border-scaleiq-gold/20 rounded-2xl p-12 shadow-2xl">
 
     {/* SECTION HEADER */}
     <div className="border-l-4 border-scaleiq-gold pl-8 mb-16">
@@ -366,7 +373,7 @@ export const AboutOverview = () => {
           ref={(el) => (sectionsRef.current[6] = el)}
           className="section-animate max-w-5xl mx-auto px-6 lg:px-8 mb-20"
         >
-          <div className="card-premium bg-gradient-to-br from-gray-900 via-scaleiq-black to-gray-900 border-2 border-scaleiq-gold/40 rounded-2xl p-12 text-center shadow-2xl relative overflow-hidden">
+          <div className="card-premium bg-gradient-to-br from-black-900 via-scaleiq-black to-gray-900 border-2 border-scaleiq-gold/40 rounded-2xl p-12 text-center shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-scaleiq-gold to-transparent"></div>
             <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-scaleiq-gold to-transparent"></div>
             
@@ -388,32 +395,9 @@ export const AboutOverview = () => {
           </div>
         </section>
 
-        {/* Final CTA - Premium Interactive */}
-        <section 
-          ref={(el) => (sectionsRef.current[7] = el)}
-          className="section-animate max-w-4xl mx-auto px-6 lg:px-8"
-        >
-          <div className="card-premium bg-gradient-to-br from-gray-900 to-scaleiq-black border-2 border-scaleiq-gold/40 rounded-2xl p-12 text-center shadow-2xl">
-            <h2 className="text-4xl font-bold text-scaleiq-white mb-6">
-              Rethink Your <span className="text-scaleiq-gold">Digital Roadmap</span>
-            </h2>
-            
-            <div className="h-1 w-32 bg-gradient-to-r from-transparent via-scaleiq-gold to-transparent mx-auto mb-8"></div>
-            
-            <p className="text-lg text-gray-300 mb-10 leading-relaxed">
-              For energy and infrastructure companies considering how to shape their digital transformation roadmap, we invite a thoughtful and confidential discussion.
-            </p>
-            
-            <button 
-              onClick={() => navigate('/contact')}
-              className="group relative px-12 py-5 bg-transparent border-2 border-scaleiq-gold text-scaleiq-gold hover:bg-scaleiq-gold hover:text-scaleiq-black font-medium rounded-lg transition-all duration-300 overflow-hidden shadow-lg hover:shadow-scaleiq-gold/50"
-            >
-              <span className="relative z-10">Start a Conversation</span>
-            </button>
-          </div>
-        </section>
+        
       </div>
-
+      <CTASection />
       <NewFooter />
       <GoToTop />
     </div>
